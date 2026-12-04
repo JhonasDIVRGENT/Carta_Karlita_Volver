@@ -284,17 +284,17 @@ Te amo, mi niña enojona
     }, 500);
     if (toBack) setTimeout(typeReply, 1000);
   };
-  secret.addEventListener('click', () => flip(true));
+  secret.addEventListener('click', () => { psst.classList.remove('show'); flip(true); });
   flipBackBtn.addEventListener('click', () => flip(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && flipper.classList.contains('flipped')) flip(false); });
 
   // Pista discreta cuando ya leyó hasta el final
   new IntersectionObserver((entries, obs) => {
     if (entries.some((e) => e.isIntersecting)) {
-      setTimeout(() => { psst.classList.add('show'); secret.classList.add('glow'); }, 4500);
+      setTimeout(() => { psst.classList.add('show'); secret.classList.add('glow'); }, 1500);
       obs.disconnect();
     }
-  }, { threshold: 0.9 }).observe($('.sign'));
+  }, { threshold: 0.5 }).observe($('#s2 .sign'));
 
   /* ---------- fotos de la carta original ---------- */
   const dlg = $('#orig');
